@@ -29,7 +29,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="hover:text-blue-600 transition">
+                <Link href="/services1" className="hover:text-blue-600 transition">
                   Services
                 </Link>
               </li>

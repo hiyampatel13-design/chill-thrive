@@ -29,7 +29,7 @@ export default function Home() {
             
             {/* Button to go to Services */}
             <Link 
-              href="/services" 
+              href="/services1" 
               className="btn text-white bg-slate-900 hover:bg-slate-800 w-full sm:w-auto px-8 py-3 rounded-lg font-bold shadow-lg transition"
             >
               View Services

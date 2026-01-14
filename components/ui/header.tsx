@@ -11,7 +11,7 @@ export default function Header() {
 
         <nav className="flex gap-6 text-sm font-medium">
           <Link href="/" className="hover:text-blue-600">Home</Link>
-          <Link href="/services" className="hover:text-blue-600">Services</Link>
+          <Link href="/services1" className="hover:text-blue-600">Services</Link>
           <Link href="/founder" className="hover:text-blue-600">Founder</Link>
           <Link href="/testimonials" className="hover:text-blue-600">Testimonials</Link>
           <Link href="/gallery" className="hover:text-blue-600">Gallery</Link>
