@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { supabase } from "@/utils/supabaseClient";
 
 type Slot = {
   time: string;
@@ -49,6 +50,7 @@ export default function BookingForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    // 1. Basic Validation
     if (!service || !date || !time || !name || !phone || !email || !payment) {
       setError("Please fill all fields and select payment method");
       return;
@@ -58,15 +60,65 @@ export default function BookingForm() {
     setLoading(true);
 
     try {
-  await new Promise((res) => setTimeout(res, 1200));
+      // 2. CHECK AVAILABILITY
+      // Ask Supabase: Is there already a booking for this Date AND Time?
+      const { data: existingBookings, error: checkError } = await supabase
+        .from('bookings')
+        .select('*')
+        .eq('booking_date', date)
+        .eq('time_slot', time);
 
-  // 👉 BACKEND WILL SEND CONFIRMATION EMAIL HERE
-  // sendConfirmationEmail(email, bookingDetails)
+      if (checkError) throw checkError;
 
-  setSuccess(true);
-}
- catch {
-      setError("Booking failed. Please try again.");
+      // If we found any booking, STOP immediately!
+      if (existingBookings && existingBookings.length > 0) {
+        setError("⚠️ This time slot is already booked! Please choose another time.");
+        setLoading(false);
+        return;
+      }
+
+      // 3. SAVE TO DATABASE
+      const { error: insertError } = await supabase
+        .from('bookings')
+        .insert([
+          {
+            customer_name: name,
+            email: email,
+            booking_date: date,
+            time_slot: time,
+            phone_no: phone,
+            service_name: service,
+            payment_method: payment
+          }
+        ]);
+
+      if (insertError) throw insertError;
+
+      // 4. SEND EMAIL (New Logic Added Here)
+      try {
+        const serviceName = serviceOptions.find(s => s.id === service)?.name || service;
+        
+        await fetch('/api/send-email', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ 
+            email, 
+            name, 
+            date, 
+            time, 
+            service: serviceName 
+          }),
+        });
+      } catch (emailErr) {
+        console.error("Failed to send email:", emailErr);
+        // We do NOT stop here. The booking was successful, so we continue to show success message.
+      }
+
+      setSuccess(true);
+      
+    } catch (err: any) {
+      console.error("Booking Error:", err);
+      setError(err.message || "Booking failed. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -78,49 +130,28 @@ export default function BookingForm() {
         <h2 className="text-2xl font-bold text-green-600">
           Booking Confirmed 🎉
         </h2>
-
         <p className="mt-4 text-sm text-green-700 font-medium">
-  📧 A confirmation email has been sent to <strong>{email}</strong>
-</p>
-<p className="text-xs text-gray-500 mt-1">
-  Please check your inbox or spam folder.
-</p>
-
-
+          📧 A confirmation email has been sent to <strong>{email}</strong>
+        </p>
         <div className="mt-6 text-left text-sm text-gray-700 space-y-2">
           <p><strong>Service:</strong> {serviceOptions.find(s => s.id === service)?.name}</p>
           <p><strong>Date:</strong> {date}</p>
           <p><strong>Time:</strong> {time}</p>
           <p><strong>Payment:</strong> {payment}</p>
         </div>
-
+        
         {payment === "QR Code" && (
           <div className="mt-6">
-            <p className="text-sm text-gray-600 mb-2">
-              Scan QR Code to Pay
-            </p>
-            <img
-              src="/images/qr-code.png"
-              alt="QR Code"
-              className="mx-auto w-40"
-            />
+             <p className="text-sm font-medium mb-2">Scan to Pay</p>
+             <img src="/images/qr-code.png" alt="QR Code" className="w-32 h-32 mx-auto object-contain" />
           </div>
-        )}
-
-        {payment === "Pay at Venue" && (
-          <p className="mt-6 text-sm text-gray-500">
-            Please complete payment at the venue.
-          </p>
         )}
       </div>
     );
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="bg-white p-8 rounded-2xl shadow-md space-y-6"
-    >
+    <form onSubmit={handleSubmit} className="bg-white p-8 rounded-2xl shadow-md space-y-6">
       {/* Service Selection */}
       <div>
         <label className="block font-medium mb-1">Select Service</label>
@@ -131,9 +162,7 @@ export default function BookingForm() {
         >
           <option value="">Choose a service</option>
           {serviceOptions.map((s) => (
-            <option key={s.id} value={s.id}>
-              {s.name}
-            </option>
+            <option key={s.id} value={s.id}>{s.name}</option>
           ))}
         </select>
       </div>
@@ -160,14 +189,13 @@ export default function BookingForm() {
               type="button"
               disabled={!slot.available}
               onClick={() => setTime(slot.time)}
-              className={`py-2 rounded-lg border text-sm transition
-                ${
-                  !slot.available
-                    ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-                    : time === slot.time
-                    ? "bg-blue-600 text-white"
-                    : "hover:border-blue-600"
-                }`}
+              className={`py-2 rounded-lg border text-sm transition ${
+                !slot.available
+                  ? "bg-gray-100 text-gray-400 cursor-not-allowed"
+                  : time === slot.time
+                  ? "bg-blue-600 text-white"
+                  : "hover:border-blue-600"
+              }`}
             >
               {slot.time}
             </button>
@@ -215,29 +243,42 @@ export default function BookingForm() {
               key={method}
               type="button"
               onClick={() => setPayment(method)}
-              className={`flex-1 py-3 rounded-lg border transition
-                ${
-                  payment === method
-                    ? "bg-blue-600 text-white"
-                    : "hover:border-blue-600"
-                }`}
+              className={`flex-1 py-3 rounded-lg border transition ${
+                payment === method
+                  ? "bg-blue-600 text-white"
+                  : "hover:border-blue-600"
+              }`}
             >
               {method}
             </button>
           ))}
         </div>
+        
+        {payment === "QR Code" && (
+          <div className="mt-4 p-4 border rounded-lg bg-gray-50 text-center">
+            <p className="text-sm font-medium mb-2">Scan to Pay</p>
+            <img 
+              src="/images/qr-code.png" 
+              alt="QR Code" 
+              className="w-40 h-40 mx-auto object-contain" 
+            />
+          </div>
+        )}
       </div>
 
-      {/* Error */}
-      {error && <p className="text-red-600 text-sm">{error}</p>}
+      {/* Error Message Display */}
+      {error && (
+        <div className="p-3 bg-red-100 border border-red-400 text-red-700 rounded-lg text-sm font-medium text-center">
+          {error}
+        </div>
+      )}
 
-      {/* Submit */}
       <button
         type="submit"
         disabled={loading}
         className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl transition"
       >
-        {loading ? "Booking..." : "Confirm Booking"}
+        {loading ? "Checking availability..." : "Confirm Booking"}
       </button>
     </form>
   );
