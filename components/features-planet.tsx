@@ -1,6 +1,6 @@
 import Image from "next/image";
 import PlanetImg from "@/public/images/planet.png";
-import PlanetOverlayImg from "@/public/images/planet-overlay.svg";
+//import PlanetOverlayImg from "@/public/images/planet-overlay.svg";
 import PlanetTagImg01 from "@/public/images/planet-tag-01.png";
 import PlanetTagImg02 from "@/public/images/planet-tag-02.png";
 import PlanetTagImg03 from "@/public/images/planet-tag-03.png";
@@ -29,13 +29,13 @@ export default function FeaturesPlanet() {
                   alt="Planet"
                 />
                 <div className="pointer-events-none" aria-hidden="true">
-                  <Image
+                  {/*<Image
                     className="absolute -right-64 -top-20 z-10 max-w-none"
                     src={PlanetOverlayImg}
                     width={789}
                     height={755}
                     alt="Planet decoration"
-                  />
+                  />*/}
                   <div>
                     <Image
                       className="absolute -left-28 top-16 z-10 animate-[float_4s_ease-in-out_infinite_both] opacity-80 transition-opacity duration-500"
