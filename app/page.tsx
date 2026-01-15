@@ -52,7 +52,7 @@ export default function HomePage() {
 
           {/* CTA Button */}
           <a
-            href="/services"
+            href="/services1"
             className="inline-block bg-white text-blue-900 font-semibold px-6 py-3 rounded-lg shadow hover:bg-blue-100 transition"
           >
             Explore Services
