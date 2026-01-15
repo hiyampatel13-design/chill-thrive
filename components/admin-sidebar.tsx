@@ -4,14 +4,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 export default function AdminSidebar() {
-  const pathname = usePathname(); // This lets us know which page we are on
-
+  const pathname = usePathname(); 
   const navItems = [
     { name: "Dashboard", href: "/admin/dashboard" },
-    { name: "Services", href: "/admin/services1" },
+    { name: "Services", href: "/admin/services" },
     { name: "Bookings", href: "/admin/bookings" }, 
     { name: "Testimonials", href: "/admin/testimonials" },
     { name: "Gallery", href: "/admin/gallery" },
+    { name: "Awareness", href: "/admin/awareness" },
   
   ];
 
@@ -19,7 +19,6 @@ export default function AdminSidebar() {
     <div className="w-64 min-h-screen bg-white border-r border-gray-200 p-6 flex flex-col">
       {/* Logo Area */}
       <h2 className="text-xl font-bold text-blue-900 mb-10">Chill Thrive Admin</h2>
-
       {/* Navigation Links */}
       <nav className="flex flex-col gap-2">
         {navItems.map((item) => {

@@ -54,7 +54,7 @@ export default function Footer() {
             <ul className="space-y-2 text-sm text-gray-600">
               <li>Surat, Gujarat</li>
               <li>+91 98765 43210</li>
-              <li>support@chillthrive.com</li>
+              <li>chill.thrive.bookingss.99@gmail.com</li>
             </ul>
           </div>
         </div>

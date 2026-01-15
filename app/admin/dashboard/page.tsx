@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/utils/supabaseClient";
 
 export default function AdminDashboard() {
-  // Updated state to hold date and time separately for better styling
   const [stats, setStats] = useState({
     totalBookings: 0,
     revenue: 0,
@@ -20,12 +19,14 @@ export default function AdminDashboard() {
   const fetchDashboardData = async () => {
     setLoading(true);
 
+    // 1. Get Services (for Revenue Calculation)
     const { data: services } = await supabase.from("services").select("title, price");
     const priceMap: Record<string, number> = {};
     services?.forEach((s) => {
       priceMap[s.title] = s.price;
     });
 
+    // 2. Get ALL Bookings (Ordered by Date)
     const { data: bookings } = await supabase
       .from("bookings")
       .select("*")
@@ -33,21 +34,39 @@ export default function AdminDashboard() {
       .order("time_slot", { ascending: true });
 
     if (bookings) {
+      // --- A. CALCULATE TOTALS ---
       const total = bookings.length;
 
       const totalRevenue = bookings.reduce((sum, b) => {
+        const status = b.status ? b.status.toLowerCase() : "";
+        // Only exclude if explicitly cancelled
+        if (status === 'cancelled' || status === 'cancel') return sum;
+        
         const price = priceMap[b.service_name] || 0;
         return sum + price;
       }, 0);
 
-      // Find Next Service logic
+
+      // --- B. FILTER FOR "UPCOMING" LIST ---
+      // Logic: Hide anything that is "done", "completed", or "cancelled"
+      const activeBookings = bookings.filter((b) => {
+        const status = b.status ? b.status.toLowerCase() : "pending";
+        
+        return (
+          status !== 'done' && 
+          status !== 'completed' && 
+          status !== 'cancelled' &&
+          status !== 'cancel'
+        );
+      });
+
+      // --- C. DETERMINE NEXT SERVICE ---
       let nextDate = "No upcoming bookings";
       let nextTime = "";
       
-      if (bookings.length > 0) {
-        // We split them so we can stack them beautifully in the UI
-        nextDate = bookings[0].booking_date; 
-        nextTime = bookings[0].time_slot;
+      if (activeBookings.length > 0) {
+        nextDate = activeBookings[0].booking_date; 
+        nextTime = activeBookings[0].time_slot;
       }
 
       setStats({
@@ -57,7 +76,8 @@ export default function AdminDashboard() {
         nextServiceTime: nextTime,
       });
 
-      setRecentBookings(bookings.slice(0, 5));
+      // --- D. SET TABLE DATA (Top 5 Active Only) ---
+      setRecentBookings(activeBookings.slice(0, 5));
     }
 
     setLoading(false);
@@ -65,14 +85,17 @@ export default function AdminDashboard() {
 
   const handleCancel = async (id: number) => {
     if(!confirm("Are you sure you want to cancel this booking?")) return;
+    
+    // Deleting the booking
     const { error } = await supabase.from("bookings").delete().eq("id", id);
+    
     if (!error) fetchDashboardData(); 
   };
 
   if (loading) return <div className="p-10 text-blue-600 font-bold">Loading Dashboard...</div>;
 
   return (
-    <div className="p-8">
+    <div className="p-8 bg-gray-50 min-h-screen">
       <h1 className="text-3xl font-bold text-blue-900 mb-2">Dashboard</h1>
       <p className="text-gray-500 mb-8">Overview of your business</p>
 
@@ -91,7 +114,7 @@ export default function AdminDashboard() {
           <p className="text-4xl font-bold text-green-600">₹{stats.revenue.toLocaleString()}</p>
         </div>
 
-        {/* Next Service - IMPROVED LAYOUT */}
+        {/* Next Service */}
         <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-center">
           <p className="text-gray-500 text-sm font-medium mb-2">Next Service</p>
           {stats.nextServiceTime ? (
@@ -107,56 +130,64 @@ export default function AdminDashboard() {
         </div>
       </div>
 
-      {/* RECENT BOOKINGS TABLE */}
+      {/* RECENT BOOKINGS TABLE (Top 5 Active) */}
       <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-        <div className="p-6 border-b border-gray-100">
+        <div className="p-6 border-b border-gray-100 flex justify-between items-center">
           <h2 className="text-lg font-bold text-gray-800">Upcoming Bookings</h2>
+          {/* REMOVED THE "(Excludes Completed)" TEXT HERE */}
         </div>
         
-        <table className="w-full text-left">
+        <table className="w-full text-left border-collapse">
           <thead className="bg-gray-50 text-xs uppercase text-gray-400 font-bold">
             <tr>
               <th className="p-5">Date</th>
               <th className="p-5">Customer</th>
               <th className="p-5">Service</th>
-              <th className="p-5">Payment</th>
+              <th className="p-5">Status</th>
               <th className="p-5 text-right">Action</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100">
-            {recentBookings.map((b) => (
-              <tr key={b.id} className="hover:bg-gray-50 transition">
-                <td className="p-5">
-                  <p className="font-bold text-gray-800">{b.booking_date}</p>
-                  <p className="text-xs text-blue-600 font-bold">{b.time_slot}</p>
-                </td>
-                <td className="p-5">
-                  <p className="font-bold text-gray-800">{b.customer_name}</p>
-                  <p className="text-xs text-gray-400">{b.phone_no}</p>
-                </td>
-                <td className="p-5 text-gray-600 text-sm">{b.service_name}</td>
-                <td className="p-5">
-                  <span className={`px-3 py-1 rounded-full text-xs font-bold ${
-                    b.payment_method === 'Cash' ? 'bg-green-100 text-green-700' : 
-                    b.payment_method === 'UPI' ? 'bg-blue-100 text-blue-700' :
-                    'bg-gray-100 text-gray-600'
-                  }`}>
-                    {b.payment_method || 'Unpaid'}
-                  </span>
-                </td>
-                <td className="p-5 text-right">
-                  <button 
-                    onClick={() => handleCancel(b.id)}
-                    className="text-red-500 hover:text-red-700 text-xs font-bold border border-red-100 px-3 py-1 rounded hover:bg-red-50 transition"
-                  >
-                    Cancel
-                  </button>
-                </td>
-              </tr>
-            ))}
+            {recentBookings.map((b) => {
+              // Helper to style badge based on status
+              const status = b.status ? b.status.toLowerCase() : 'pending';
+              let badgeColor = 'bg-gray-100 text-gray-600';
+              if (status === 'confirmed') badgeColor = 'bg-green-100 text-green-700';
+              if (status === 'pending') badgeColor = 'bg-yellow-100 text-yellow-700';
+
+              return (
+                <tr key={b.id} className="hover:bg-gray-50 transition">
+                  <td className="p-5">
+                    <p className="font-bold text-gray-800">{b.booking_date}</p>
+                    <p className="text-xs text-blue-600 font-bold">{b.time_slot}</p>
+                  </td>
+                  <td className="p-5">
+                    <p className="font-bold text-gray-800">{b.customer_name}</p>
+                    <p className="text-xs text-gray-400">{b.phone_no}</p>
+                  </td>
+                  <td className="p-5 text-gray-600 text-sm">{b.service_name}</td>
+                  
+                  {/* Status Column */}
+                  <td className="p-5">
+                    <span className={`px-3 py-1 rounded-full text-xs font-bold capitalize ${badgeColor}`}>
+                      {b.status || 'Pending'}
+                    </span>
+                  </td>
+
+                  <td className="p-5 text-right">
+                    <button 
+                      onClick={() => handleCancel(b.id)}
+                      className="text-red-500 hover:text-red-700 text-xs font-bold border border-red-100 px-3 py-1 rounded hover:bg-red-50 transition"
+                    >
+                      Cancel
+                    </button>
+                  </td>
+                </tr>
+              );
+            })}
             {recentBookings.length === 0 && (
                <tr>
-                 <td colSpan={5} className="p-8 text-center text-gray-400">No upcoming bookings.</td>
+                 <td colSpan={5} className="p-8 text-center text-gray-400">No active upcoming bookings.</td>
                </tr>
             )}
           </tbody>

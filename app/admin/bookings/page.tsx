@@ -51,11 +51,11 @@ export default function BookingsAdmin() {
   const fetchData = async () => {
     setLoading(true);
     
-    // 👇 THIS IS THE CHANGE: Sort by 'booking_date' in Ascending order
+    // Sorted by upcoming dates first
     const { data: bookingData } = await supabase
       .from("bookings")
       .select("*")
-      .order("booking_date", { ascending: true }); // true = Oldest/Upcoming first
+      .order("booking_date", { ascending: true }); 
     
     setBookings(bookingData || []);
 
@@ -85,7 +85,7 @@ export default function BookingsAdmin() {
     if (error) {
       alert("Error adding booking: " + error.message);
     } else {
-      // Trigger Email (using your API route)
+      // Trigger Email
       if (formData.email) {
         try {
           fetch("/api/send-email", {
@@ -182,10 +182,12 @@ export default function BookingsAdmin() {
                   </td>
                   <td className="p-4">
                     <select 
-                      value={b.status || 'pending'} 
+                      value={b.status ? b.status.toLowerCase() : 'pending'} 
                       onChange={(e) => updateStatus(b.id, 'status', e.target.value)}
                       className={`p-2 rounded text-xs font-bold border outline-none ${
-                        b.status === 'confirmed' ? 'bg-green-100 text-green-700' : 'bg-yellow-50 text-yellow-700'
+                        (b.status || '').toLowerCase() === 'confirmed' ? 'bg-green-100 text-green-700' : 
+                        (b.status || '').toLowerCase() === 'done' ? 'bg-gray-100 text-gray-700' :
+                        'bg-yellow-50 text-yellow-700'
                       }`}
                     >
                       <option value="pending">Pending</option>
@@ -229,12 +231,12 @@ export default function BookingsAdmin() {
               </div>
               <div className="flex gap-4">
                 <div className="w-1/2">
-                   <label className="block text-sm font-bold text-gray-700 mb-1">Phone</label>
-                   <input name="phone_no" value={formData.phone_no} onChange={handleInputChange} className="w-full border p-2 rounded outline-none" placeholder="98765..." />
+                    <label className="block text-sm font-bold text-gray-700 mb-1">Phone</label>
+                    <input name="phone_no" value={formData.phone_no} onChange={handleInputChange} className="w-full border p-2 rounded outline-none" placeholder="98765..." />
                 </div>
                 <div className="w-1/2">
-                   <label className="block text-sm font-bold text-gray-700 mb-1">Email</label>
-                   <input name="email" value={formData.email} onChange={handleInputChange} className="w-full border p-2 rounded outline-none" />
+                    <label className="block text-sm font-bold text-gray-700 mb-1">Email</label>
+                    <input name="email" value={formData.email} onChange={handleInputChange} className="w-full border p-2 rounded outline-none" />
                 </div>
               </div>
 
@@ -261,10 +263,10 @@ export default function BookingsAdmin() {
               </div>
 
               {selectedServicePrice > 0 && (
-                 <div className="bg-gray-100 p-3 rounded text-center">
-                   <p className="text-xs text-gray-500 font-bold">AMOUNT TO COLLECT</p>
-                   <p className="text-xl font-bold text-green-700">₹{selectedServicePrice}</p>
-                 </div>
+                  <div className="bg-gray-100 p-3 rounded text-center">
+                    <p className="text-xs text-gray-500 font-bold">AMOUNT TO COLLECT</p>
+                    <p className="text-xl font-bold text-green-700">₹{selectedServicePrice}</p>
+                  </div>
               )}
 
               <div className="border-t pt-4 mt-4">
@@ -276,6 +278,7 @@ export default function BookingsAdmin() {
                       <option value="pending">Pending</option>
                       <option value="confirmed">Confirmed</option>
                       <option value="done">Done</option>
+                      <option value="cancel">Cancelled</option>
                     </select>
                   </div>
                   <div className="w-1/2">

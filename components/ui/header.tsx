@@ -33,7 +33,7 @@ export default function Header() {
 
         {/* RIGHT: Book Now button (ONLY ONE) */}
         <Link
-          href="/book"
+          href="/bookings"
           className="bg-blue-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-blue-700 transition"
         >
           Book Now

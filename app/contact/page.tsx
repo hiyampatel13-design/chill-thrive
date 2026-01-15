@@ -6,8 +6,8 @@ export default function ContactPage() {
       </h1>
 
       <div className="bg-white p-6 rounded-xl shadow-md mb-6">
-        <p>Email: chillthrive@gmail.com</p>
-        <p className="mt-2">Phone: +91 092270 25160</p>
+        <p>Email: chill.thrive.bookingss.99@gmail.com</p>
+        <p className="mt-2">Phone: +91 92270 25160</p>
       </div>
 
       <div className="overflow-hidden rounded-xl shadow-md">

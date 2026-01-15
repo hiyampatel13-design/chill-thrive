@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useEffect, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 
 /* ---------------- VIDEO CIRCLE COMPONENT ---------------- */
 function VideoCircle({ src }: { src: string }) {
@@ -24,11 +24,10 @@ function VideoCircle({ src }: { src: string }) {
     <motion.div
       initial={{ opacity: 0, scale: 0.9 }}
       whileInView={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
+      transition={{ duration: 0.6 }}
       viewport={{ once: true }}
-      className="relative w-[260px] h-[260px] rounded-full overflow-hidden 
-                 border-4 border-blue-900 
-                 shadow-[0_0_30px_rgba(30,58,138,0.25)]"
+      className="relative w-[300px] h-[300px] md:w-[350px] md:h-[350px] rounded-full overflow-hidden 
+                 border-[6px] border-white shadow-2xl z-10 bg-white shrink-0"
     >
       <video
         ref={videoRef}
@@ -43,121 +42,130 @@ function VideoCircle({ src }: { src: string }) {
   );
 }
 
-/* ---------------- AWARENESS PAGE ---------------- */
+/* ---------------- MAIN PAGE ---------------- */
 export default function AwarenessPage() {
-  return (
-    <main className="min-h-screen bg-[#eef6ff] px-6 py-20 overflow-hidden relative">
-      
-      {/* Decorative curved line */}
-      <div className="absolute inset-0 pointer-events-none">
-        <svg
-          className="w-full h-full"
-          viewBox="0 0 1440 900"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M200 250 C500 100, 900 400, 1200 250 C900 500, 600 700, 300 600"
-            stroke="#1e3a8a"
-            strokeWidth="2"
-            opacity="0.25"
-            fill="none"
-          />
-        </svg>
-      </div>
+  const [content, setContent] = useState<any>(null);
 
-      {/* Intro */}
-      <section className="relative max-w-6xl mx-auto text-center mb-32">
+  // FETCH DATA
+  useEffect(() => {
+    fetch(`/api/awareness?t=${Date.now()}`, { 
+      cache: "no-store",
+      headers: { 'Pragma': 'no-cache' }
+    }) 
+      .then((res) => res.json())
+      .then((data) => setContent(data))
+      .catch((err) => console.error(err));
+  }, []);
+
+  if (!content) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-blue-50 text-blue-900 font-serif text-xl">
+        Loading...
+      </div>
+    );
+  }
+
+  return (
+    <main className="min-h-screen bg-gradient-to-b from-[#eef6ff] to-white px-4 py-20 overflow-hidden">
+      
+      {/* 1. Header Section */}
+      <section className="relative max-w-4xl mx-auto text-center mb-20">
+        <motion.span 
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          className="text-blue-600 font-bold tracking-wider uppercase text-sm mb-4 block"
+        >
+          Our Philosophy
+        </motion.span>
+        
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-5xl font-serif text-blue-950 mb-6"
+          transition={{ duration: 0.6 }}
+          className="text-5xl md:text-6xl font-serif text-blue-950 mb-6 leading-tight"
         >
-          Awareness
+          {content.hero.title}
         </motion.h1>
 
         <motion.p
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
-          transition={{ delay: 0.3, duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-lg text-gray-600 max-w-3xl mx-auto"
+          transition={{ delay: 0.2 }}
+          className="text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto"
         >
-          From stress relief to recovery and rejuvenation, step into a space where
-          healing meets harmony and mindful wellness becomes a way of life.
+          {content.hero.intro}
         </motion.p>
       </section>
 
-      {/* Sections */}
-      <section className="relative max-w-7xl mx-auto space-y-36">
+      {/* 2. Timeline Section */}
+      <section className="relative max-w-6xl mx-auto">
+        
+        {/* The Central Solid Line (Visible only on Desktop) */}
+        <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-0.5 bg-blue-200 -translate-x-1/2" />
 
-        {/* Recovery */}
-        <div className="flex flex-col md:flex-row items-center gap-16">
-          <VideoCircle src="/awareness/1.mp4" />
+        <div className="space-y-24">
+          
+          {content.sections.map((section: any, index: number) => {
+             const isEven = index % 2 === 0;
 
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="max-w-xl"
-          >
-            <h2 className="text-3xl font-serif text-blue-950 mb-4">
-              Recovery
-            </h2>
-            <p className="text-gray-600">
-              Intentional recovery allows the body to heal naturally. Through guided
-              therapies and mindful practices, we help restore balance, energy,
-              and resilience.
-            </p>
-          </motion.div>
+             return (
+              <div key={section.id || index} className="relative flex flex-col md:flex-row items-center justify-center gap-12 md:gap-0">
+                
+                {/* CENTER DOT */}
+                <div className="hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-blue-600 rounded-full border-4 border-white shadow-md z-20" />
+
+                {/* LEFT SIDE (Text or Video) */}
+                <div className={`flex-1 flex ${isEven ? 'justify-end md:pr-16' : 'justify-start md:pl-16 order-last'}`}>
+                  {isEven ? (
+                    <TextBlock title={section.title} desc={section.desc} />
+                  ) : (
+                    <VideoCircle src={section.video} />
+                  )}
+                </div>
+
+                {/* RIGHT SIDE (Video or Text) */}
+                <div className={`flex-1 flex ${isEven ? 'justify-start md:pl-16' : 'justify-end md:pr-16'}`}>
+                  {isEven ? (
+                    <VideoCircle src={section.video} />
+                  ) : (
+                    <TextBlock title={section.title} desc={section.desc} />
+                  )}
+                </div>
+
+              </div>
+             )
+          })}
         </div>
-
-        {/* Body */}
-        <div className="flex flex-col md:flex-row-reverse items-center gap-16">
-          <VideoCircle src="/awareness/2.mp4" />
-
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="max-w-xl"
-          >
-            <h2 className="text-3xl font-serif text-blue-950 mb-4">
-              Body
-            </h2>
-            <p className="text-gray-600">
-              Physical wellness is built through awareness and consistency.
-              Our approach supports circulation, muscle recovery, and long-term mobility.
-            </p>
-          </motion.div>
-        </div>
-
-        {/* Mind */}
-        <div className="flex flex-col md:flex-row items-center gap-16">
-          <VideoCircle src="/awareness/3.mp4" />
-
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="max-w-xl"
-          >
-            <h2 className="text-3xl font-serif text-blue-950 mb-4">
-              Mind
-            </h2>
-            <p className="text-gray-600">
-              Mental clarity and emotional balance complete the wellness journey.
-              We encourage calm, presence, and breath awareness for a more centered life.
-            </p>
-          </motion.div>
-        </div>
-
       </section>
+
+      {/* 3. Bottom Call to Action */}
+      <div className="text-center mt-24">
+         <p className="text-gray-400 text-sm tracking-widest uppercase">Start your journey today</p>
+      </div>
     </main>
+  );
+}
+
+/* --- UPDATED Helper Component for Text --- */
+function TextBlock({ title, desc }: { title: string, desc: string }) {
+  // 👇 Logic: Removed "align" prop. Now everything is ALWAYS Center Aligned.
+  return (
+    <motion.div 
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6 }}
+      className="max-w-md w-full text-center" // Force Center Alignment
+    >
+      <h2 className="text-4xl font-serif text-blue-950 mb-4 relative inline-block">
+        {title}
+        {/* Centered Underline */}
+        <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-12 h-1 bg-blue-300 rounded-full" />
+      </h2>
+      
+      {/* Centered Description Text */}
+      <p className="text-gray-600 text-lg leading-relaxed text-center">
+        {desc}
+      </p>
+    </motion.div>
   );
 }
