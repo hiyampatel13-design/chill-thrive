@@ -14,50 +14,24 @@ export default function HeroHome() {
             <div
               className="mb-6 border-y [border-image:linear-gradient(to_right,transparent,--theme(--color-slate-300/.8),transparent)1]"
               data-aos="zoom-y-out"
-            >
-              <div className="-mx-0.5 flex justify-center -space-x-3">
-                
-                
-                <Image
-                  className="box-content rounded-full border-2 border-gray-50"
-                  src="/images/2.jpg"
-                  width={32}
-                  height={32}
-                  alt="2"
-                />
-                <Image
-                  className="box-content rounded-full border-2 border-gray-50"
-                  src="/images/11.jpg"
-                  width={32}
-                  height={32}
-                  alt="11"
-                />
-                <Image
-                  className="box-content rounded-full border-2 border-gray-50"
-                  src="/images/44.jpg"
-                  width={32}
-                  height={32}
-                  alt="44"
-                />
-                <Image
-                  className="box-content rounded-full border-2 border-gray-50"
-                  src="/images/222.jpg"
-                  width={32}
-                  height={32}
-                  alt="222"
-                 />
-                <Image
-                  className="box-content rounded-full border-2 border-gray-50"
-                  src="/images/2424.jpg"
-                  width={32}
-                  height={32}
-                  alt="2424"
-                 />
+            ><div className="flex justify-center">
+  <div className="w-24 h-24 bg-white rounded-full flex items-center justify-center shadow-lg">
+    <Image
+      src="/images/logo.png"
+      alt="Chill Thrive Logo"
+      width={70}
+      height={70}
+      className="object-contain"
+    />
+  </div>
+</div>
 
-                 
+              
+                             
                 
-              </div>
-            </div>
+             </div>
+            </div> 
+            
             <h1
               className="mb-6 border-y text-5xl font-bold [border-image:linear-gradient(to_right,transparent,--theme(--color-slate-300/.8),transparent)1] md:text-6xl"
               data-aos="zoom-y-out"
@@ -114,7 +88,7 @@ export default function HeroHome() {
           </div>
 
         </div>
-      </div>
+      
     </section>
   );
 }

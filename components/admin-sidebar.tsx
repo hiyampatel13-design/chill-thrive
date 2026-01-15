@@ -8,7 +8,7 @@ export default function AdminSidebar() {
 
   const navItems = [
     { name: "Dashboard", href: "/admin/dashboard" },
-    { name: "Services", href: "/admin/services" },
+    { name: "Services", href: "/admin/services1" },
     { name: "Bookings", href: "/admin/bookings" }, 
     { name: "Testimonials", href: "/admin/testimonials" },
     { name: "Gallery", href: "/admin/gallery" },

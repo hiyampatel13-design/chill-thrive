@@ -8,7 +8,7 @@ export default function FounderPage() {
         {/* Founder Image */}
         <div className="flex justify-center">
           <Image
-            src="/images/gallery/founder.jpeg"
+            src="/images/gallery/neww.jpg"
             alt="Founder of Chill Thrive"
             width={500}
             height={600}
@@ -24,7 +24,7 @@ export default function FounderPage() {
           </h1>
 
           <h2 className="text-xl font-semibold text-gray-700 mb-6">
-            Hiya Patel
+            Viraansh Patel
           </h2>
 
           <p className="text-gray-700 mb-4 leading-relaxed">

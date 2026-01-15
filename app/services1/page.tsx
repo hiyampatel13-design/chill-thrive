@@ -137,7 +137,7 @@ export default function ServicesPage() {
                     </div>
                   </div>
                   
-                  <Link href={`/book?id=${service.id}`}>
+                  <Link href={`/bookings?id=${service.id}`}>
                     <button className="bg-blue-600 text-white px-8 py-3 rounded-xl font-bold text-sm hover:bg-blue-700 transition-colors shadow-lg shadow-blue-200">
                       Book Now
                     </button>
