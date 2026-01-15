@@ -1,4 +1,4 @@
-import Bookingform from "@/components/Bookingform";
+import BookingForm from "@/components/Bookingform";
 
 export default function BookingPage() {
   return (
@@ -8,7 +8,7 @@ export default function BookingPage() {
           Booking
         </h1>
 
-        <Bookingform />
+        <BookingForm />
       </div>
     </div>
   );
