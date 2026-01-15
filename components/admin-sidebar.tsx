@@ -9,10 +9,10 @@ export default function AdminSidebar() {
   const navItems = [
     { name: "Dashboard", href: "/admin/dashboard" },
     { name: "Services", href: "/admin/services" },
-    { name: "Combos", href: "/admin/combos" },
-    { name: "Bookings", href: "/admin/bookings" }, // The page we made earlier
-    { name: "Content", href: "/admin/content" },
+    { name: "Bookings", href: "/admin/bookings" }, 
+    { name: "Testimonials", href: "/admin/testimonials" },
     { name: "Gallery", href: "/admin/gallery" },
+  
   ];
 
   return (

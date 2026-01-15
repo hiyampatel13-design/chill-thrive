@@ -86,7 +86,6 @@ export default function Footer() {
               Admin Login
             </Link>
           </div>
-
         </div>
       </div>
     </footer>

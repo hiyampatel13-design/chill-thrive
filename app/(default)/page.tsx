@@ -2,7 +2,6 @@ import Link from "next/link";
 
 export default function Home() {
   return (
-    // "pt-32" creates space at the top so the Navbar doesn't cover the text
     <main className="min-h-screen bg-white pt-32">
       
       {/* --- HERO SECTION --- */}
@@ -71,7 +70,6 @@ export default function Home() {
 
         </div>
       </section>
-
     </main>
   );
 }
