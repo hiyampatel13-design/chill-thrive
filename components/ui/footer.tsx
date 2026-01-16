@@ -29,17 +29,31 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="services1" className="hover:text-blue-600 transition">
+                <Link href="/services1" className="hover:text-blue-600 transition">
                   Services
                 </Link>
               </li>
+              {/* Added Founder and Testimonials for mobile access */}
               <li>
-  <Link href="/awareness">Awareness</Link>
-</li>
-<li>
-  <Link href="/contact">Contact</Link>
-</li>
-
+                <Link href="/founder" className="hover:text-blue-600 transition">
+                  Founder
+                </Link>
+              </li>
+              <li>
+                <Link href="/testimonials" className="hover:text-blue-600 transition">
+                  Testimonials
+                </Link>
+              </li>
+              <li>
+                <Link href="/awareness" className="hover:text-blue-600 transition">
+                  Awareness
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:text-blue-600 transition">
+                  Contact
+                </Link>
+              </li>
               <li>
                 <Link href="/bookings" className="hover:text-blue-600 transition">
                   Book Now
@@ -77,13 +91,13 @@ export default function Footer() {
             </a>
 
             <a
-  href="https://www.youtube.com/@ChillThrive/shorts"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="hover:text-blue-600 transition"
->
-  YouTube
-</a>
+              href="https://www.youtube.com/@ChillThrive/shorts"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-blue-600 transition"
+            >
+              YouTube
+            </a>
 
             {/* Admin Login */}
             <Link
