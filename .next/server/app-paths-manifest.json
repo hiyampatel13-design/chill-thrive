@@ -1,8 +1,4 @@
 {
-  "/api/awareness/route": "app/api/awareness/route.js",
-  "/api/send-email/route": "app/api/send-email/route.js",
-  "/awareness/page": "app/awareness/page.js",
-  "/bookings/page": "app/bookings/page.js",
-  "/gallery/page": "app/gallery/page.js",
-  "/page": "app/page.js"
+  "/page": "app/page.js",
+  "/services1/page": "app/services1/page.js"
 }
