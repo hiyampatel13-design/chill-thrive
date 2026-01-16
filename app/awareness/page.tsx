@@ -7,18 +7,31 @@ import { useEffect, useState, useRef } from "react";
 function VideoCircle({ src }: { src: string }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
+  // Safety Check: Prevents "Empty String" errors from crashing the browser
+  if (!src) {
+    return (
+      <div className="relative w-[300px] h-[300px] md:w-[350px] md:h-[350px] rounded-full overflow-hidden 
+                     border-[6px] border-white shadow-2xl z-10 bg-slate-200 animate-pulse shrink-0" />
+    );
+  }
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!videoRef.current) return;
-        entry.isIntersecting ? videoRef.current.play() : videoRef.current.pause();
+        // Optimization: Only play if the video is at least 50% visible
+        if (entry.isIntersecting) {
+          videoRef.current.play().catch(() => {}); // Catch browser autoplay blocks
+        } else {
+          videoRef.current.pause();
+        }
       },
       { threshold: 0.5 }
     );
 
     if (videoRef.current) observer.observe(videoRef.current);
     return () => observer.disconnect();
-  }, []);
+  }, [src]);
 
   return (
     <motion.div
@@ -54,13 +67,13 @@ export default function AwarenessPage() {
     }) 
       .then((res) => res.json())
       .then((data) => setContent(data))
-      .catch((err) => console.error(err));
+      .catch((err) => console.error("Awareness Fetch Error:", err));
   }, []);
 
   if (!content) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-blue-50 text-blue-900 font-serif text-xl">
-        Loading...
+        Loading Awareness Content...
       </div>
     );
   }
@@ -84,7 +97,7 @@ export default function AwarenessPage() {
           transition={{ duration: 0.6 }}
           className="text-5xl md:text-6xl font-serif text-blue-950 mb-6 leading-tight"
         >
-          {content.hero.title}
+          {content.hero?.title || "Chill Thrive Awareness"}
         </motion.h1>
 
         <motion.p
@@ -93,7 +106,7 @@ export default function AwarenessPage() {
           transition={{ delay: 0.2 }}
           className="text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto"
         >
-          {content.hero.intro}
+          {content.hero?.intro || "Explore the journey of recovery."}
         </motion.p>
       </section>
 
@@ -105,7 +118,7 @@ export default function AwarenessPage() {
 
         <div className="space-y-24">
           
-          {content.sections.map((section: any, index: number) => {
+          {content.sections?.map((section: any, index: number) => {
              const isEven = index % 2 === 0;
 
              return (
@@ -146,15 +159,14 @@ export default function AwarenessPage() {
   );
 }
 
-/* --- UPDATED Helper Component for Text --- */
+/* --- Helper Component for Text --- */
 function TextBlock({ title, desc }: { title: string, desc: string }) {
-  // 👇 Logic: Removed "align" prop. Now everything is ALWAYS Center Aligned.
   return (
     <motion.div 
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
-      className="max-w-md w-full text-center" // Force Center Alignment
+      className="max-w-md w-full text-center" 
     >
       <h2 className="text-4xl font-serif text-blue-950 mb-4 relative inline-block">
         {title}
@@ -162,7 +174,6 @@ function TextBlock({ title, desc }: { title: string, desc: string }) {
         <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-12 h-1 bg-blue-300 rounded-full" />
       </h2>
       
-      {/* Centered Description Text */}
       <p className="text-gray-600 text-lg leading-relaxed text-center">
         {desc}
       </p>

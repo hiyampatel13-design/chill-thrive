@@ -6,6 +6,7 @@ import "aos/dist/aos.css";
 
 import Header from "@/components/ui/header";
 import "./css/hero.css";
+
 export default function DefaultLayout({
   children,
 }: {
@@ -18,13 +19,12 @@ export default function DefaultLayout({
       duration: 700,
       easing: "ease-out-cubic",
     });
-  });
+  }, []);
 
   return (
     <>
       <Header />
       <main className="grow">{children}</main>
-      
     </>
   );
 }
