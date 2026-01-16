@@ -3,7 +3,7 @@
 **Chill Thrive** is a modern wellness and recovery center platform built to manage bookings for Ice Baths, Jacuzzis, and Steam sessions. It features a seamless booking experience for clients and a robust admin panel for business management.
 
 ![Chill Thrive Demo](public/demo-screenshot.png) 
-*(Tip: You can add a screenshot of your homepage here later!)*
+
 
 ## 🚀 Tech Stack
 
