@@ -80,7 +80,6 @@ export default function Footer({ border = false }: { border?: boolean }) {
             <div className="flex gap-2 mt-2">
               <a href="#" aria-label="Instagram" className="text-blue-500 hover:text-blue-600 transition">Instagram</a>
               <a href="#" aria-label="YouTube" className="text-blue-500 hover:text-blue-600 transition">YouTube</a>
-              <a href="#" aria-label="Github" className="text-blue-500 hover:text-blue-600 transition">Github</a>
             </div>
           </div>
         </div>

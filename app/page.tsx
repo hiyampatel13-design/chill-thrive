@@ -3,8 +3,6 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 
-import Footer from "@/components/ui/footer";
-
 export default function HomePage() {
   return (
     <>
@@ -105,7 +103,6 @@ export default function HomePage() {
           <EnhancedServices />
         </section>
       </main>
-      <Footer border />
     </>
   );
 }

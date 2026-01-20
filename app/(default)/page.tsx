@@ -1,8 +1,10 @@
 import Link from "next/link";
 
+// Ensures the home page always reflects the latest booking data and status
+export const dynamic = "force-dynamic";
+
 export default function Home() {
   return (
-    // "pt-32" creates space at the top so the Navbar doesn't cover the text
     <main className="min-h-screen bg-white pt-32">
       
       {/* --- HERO SECTION --- */}
@@ -19,7 +21,7 @@ export default function Home() {
           </p>
 
           <div className="max-w-xs mx-auto sm:max-w-none sm:flex sm:justify-center gap-4">
-            {/* Button to go to the Booking Page */}
+            {/* Directs users to the newly renamed bookings folder */}
             <Link 
               href="/bookings" 
               className="btn text-white bg-blue-600 hover:bg-blue-700 w-full sm:w-auto mb-4 sm:mb-0 px-8 py-3 rounded-lg font-bold shadow-lg transition"
@@ -27,9 +29,9 @@ export default function Home() {
               Book a Session
             </Link>
             
-            {/* Button to go to Services */}
+            {/* Directs users to your main services page */}
             <Link 
-              href="/services" 
+              href="/services1" 
               className="btn text-white bg-slate-900 hover:bg-slate-800 w-full sm:w-auto px-8 py-3 rounded-lg font-bold shadow-lg transition"
             >
               View Services
@@ -47,31 +49,26 @@ export default function Home() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            {/* Feature 1 */}
             <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-100 text-center">
               <div className="text-4xl mb-4">❄️</div>
               <h3 className="text-xl font-bold text-slate-900 mb-2">Cryotherapy</h3>
               <p className="text-slate-500">Advanced cold therapy to reduce inflammation and boost energy.</p>
             </div>
 
-            {/* Feature 2 */}
             <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-100 text-center">
               <div className="text-4xl mb-4">⚡</div>
               <h3 className="text-xl font-bold text-slate-900 mb-2">Fast Recovery</h3>
               <p className="text-slate-500">Get back to your peak performance faster than ever before.</p>
             </div>
 
-            {/* Feature 3 */}
             <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-100 text-center">
               <div className="text-4xl mb-4">🧘</div>
               <h3 className="text-xl font-bold text-slate-900 mb-2">Holistic Wellness</h3>
               <p className="text-slate-500">A complete approach to your physical and mental well-being.</p>
             </div>
           </div>
-
         </div>
       </section>
-
     </main>
   );
 }

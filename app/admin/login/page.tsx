@@ -11,7 +11,7 @@ export default function AdminLogin() {
     // This is a simple hardcoded check for the MVP
     if (password === 'chilladmin2026') {
       // Save a "flag" in the browser so we remember they are logged in
-      document.cookie = "isAdmin=true; path=/";
+      document.cookie = "isAdmin=true; path=/; SameSite=Lax; max-age=3600";
       router.push('/admin/dashboard');
     } else {
       alert('Incorrect Password! Access Denied.');
