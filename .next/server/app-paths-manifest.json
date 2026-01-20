@@ -1,11 +1,1 @@
-{
-  "/not-found": "app/not-found.js",
-  "/bookings/page": "app/bookings/page.js",
-  "/testimonials/page": "app/testimonials/page.js",
-  "/founder/page": "app/founder/page.js",
-  "/services1/page": "app/services1/page.js",
-  "/page": "app/page.js",
-  "/awareness/page": "app/awareness/page.js",
-  "/contact/page": "app/contact/page.js",
-  "/api/awareness/route": "app/api/awareness/route.js"
-}
+{}
