@@ -1,8 +1,11 @@
 {
   "/not-found": "app/not-found.js",
   "/page": "app/page.js",
-  "/admin/page": "app/admin/page.js",
-  "/admin/dashboard/page": "app/admin/dashboard/page.js",
-  "/admin/services/page": "app/admin/services/page.js",
-  "/admin/login/page": "app/admin/login/page.js"
+  "/services1/page": "app/services1/page.js",
+  "/awareness/page": "app/awareness/page.js",
+  "/api/awareness/route": "app/api/awareness/route.js",
+  "/testimonials/page": "app/testimonials/page.js",
+  "/gallery/page": "app/gallery/page.js",
+  "/contact/page": "app/contact/page.js",
+  "/founder/page": "app/founder/page.js"
 }

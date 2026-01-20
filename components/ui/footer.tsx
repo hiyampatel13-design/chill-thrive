@@ -21,49 +21,13 @@ export default function Footer({ border = false }: { border?: boolean }) {
           <div className="space-y-2 sm:col-span-6 md:col-span-3 lg:col-span-2">
             <h3 className="text-sm font-medium">Quick Links</h3>
             <ul className="space-y-2 text-sm text-gray-600">
-              <li>
-                <Link href="/" className="hover:text-blue-600 transition">Home</Link>
-              </li>
-              <li>
-                <Link href="/services1" className="hover:text-blue-600 transition">Services</Link>
-              </li>
-              <li>
-                <Link href="/founder" className="hover:text-blue-600 transition">Founder</Link>
-              </li>
-              <li>
-                <Link href="/testimonials" className="hover:text-blue-600 transition">Testimonials</Link>
-              </li>
-              <li>
-                <Link href="/awareness" className="hover:text-blue-600 transition">Awareness</Link>
-              </li>
-              <li>
-                <Link href="/contact" className="hover:text-blue-600 transition">Contact</Link>
-              </li>
-              <li>
-                <Link href="/bookings" className="hover:text-blue-600 transition">Book Now</Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* 3rd block: Company */}
-          <div className="space-y-2 sm:col-span-6 md:col-span-3 lg:col-span-2">
-            <h3 className="text-sm font-medium">Company</h3>
-            <ul className="space-y-2 text-sm text-gray-600">
-              <li>About us</li>
-              <li>Diversity & Inclusion</li>
-              <li>Blog</li>
-              <li>Careers</li>
-              <li>Financial statements</li>
-            </ul>
-          </div>
-
-          {/* 4th block: Resources */}
-          <div className="space-y-2 sm:col-span-6 md:col-span-3 lg:col-span-2">
-            <h3 className="text-sm font-medium">Resources</h3>
-            <ul className="space-y-2 text-sm text-gray-600">
-              <li>Community</li>
-              <li>Terms of service</li>
-              <li>Report a vulnerability</li>
+              <li><Link href="/" className="hover:text-blue-600 transition">Home</Link></li>
+              <li><Link href="/services1" className="hover:text-blue-600 transition">Services</Link></li>
+              <li><Link href="/founder" className="hover:text-blue-600 transition">Founder</Link></li>
+              <li><Link href="/testimonials" className="hover:text-blue-600 transition">Testimonials</Link></li>
+              <li><Link href="/awareness" className="hover:text-blue-600 transition">Awareness</Link></li>
+              <li><Link href="/contact" className="hover:text-blue-600 transition">Contact</Link></li>
+              <li><Link href="/bookings" className="hover:text-blue-600 transition">Book Now</Link></li>
             </ul>
           </div>
 
@@ -77,9 +41,25 @@ export default function Footer({ border = false }: { border?: boolean }) {
             </ul>
 
             {/* Social Links */}
-            <div className="flex gap-2 mt-2">
-              <a href="#" aria-label="Instagram" className="text-blue-500 hover:text-blue-600 transition">Instagram</a>
-              <a href="#" aria-label="YouTube" className="text-blue-500 hover:text-blue-600 transition">YouTube</a>
+            <div className="flex gap-4 mt-2">
+              <a 
+                href="https://www.instagram.com/chill.thrive?igsh=MXhpdDFkbHI5emNqOA==" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                aria-label="Instagram" 
+                className="text-blue-500 hover:text-blue-600 transition"
+              >
+                Instagram
+              </a>
+              <a 
+                href="https://youtube.com/@chillthrive?si=_dwLzRYi2huelTRx" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                aria-label="YouTube" 
+                className="text-blue-500 hover:text-blue-600 transition"
+              >
+                YouTube
+              </a>
             </div>
           </div>
         </div>

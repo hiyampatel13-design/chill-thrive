@@ -18,6 +18,8 @@ export default function Header() {
           <li><Link href="/testimonials" className="hover:text-blue-600 transition">Testimonials</Link></li>
           <li><Link href="/gallery" className="hover:text-blue-600 transition">Gallery</Link></li>
           <li><Link href="/contact" className="hover:text-blue-600 transition">Contact</Link></li>
+          {/* Founder link added here */}
+          <li><Link href="/founder" className="hover:text-blue-600 transition">Founder</Link></li>
           <li>
             <Link 
               href="/bookings" 
