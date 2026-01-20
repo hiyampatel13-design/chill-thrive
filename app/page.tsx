@@ -84,7 +84,7 @@ export default function HomePage() {
       </section>
 
       {/* ================= EXPERTS ================= */}
-      <section className="py-24 bg-white">
+      <section className=" bg-white">
         <ExpertSection />
       </section>
 
@@ -126,7 +126,7 @@ function ServicesSection() {
     },
     {
       title: "Combo Therapy",
-      image: "/images/services/combo.jpg",
+      image: "/images/services/combo.png",
     },
   ];
 

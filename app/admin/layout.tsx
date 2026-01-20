@@ -1,154 +1,75 @@
 "use client";
+import { useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import Link from "next/link";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
-import { Poppins } from "next/font/google";
+export default function AdminLayout({ children }: { children: React.ReactNode }) {
+  const [mounted, setMounted] = useState(false);
+  const [isAuthorized, setIsAuthorized] = useState(false);
+  const pathname = usePathname();
+  const router = useRouter();
 
-// Font setup
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-});
+  const isLoginPage = pathname === "/admin";
 
-// Root Layout
-export default function RootLayout({ children }) {
+  useEffect(() => {
+    setMounted(true);
+    // Only show sidebar if the authorization cookie is present
+    if (document.cookie.includes('isAdmin=true')) {
+      setIsAuthorized(true);
+    } else if (!isLoginPage) {
+      router.push('/admin'); 
+    }
+  }, [pathname, router, isLoginPage]);
+
+  if (!mounted) return null;
+
+  // KEY FIX: Only show sidebar if it's NOT the login page AND authorized
+  const showSidebar = !isLoginPage && isAuthorized;
+
   return (
-    <html lang="en">
-      <body className={poppins.className}>{children}</body>
-    </html>
+    <div className="flex min-h-screen bg-slate-50 text-black">
+      {showSidebar && (
+        <aside className="w-64 bg-[#0f172a] text-white flex flex-col p-6 shadow-2xl fixed h-full z-20">
+          <h2 className="text-xl font-bold text-blue-400 mb-10 italic">Admin Control</h2>
+          <nav className="flex flex-col gap-2 flex-1">
+            <NavLink href="/admin/bookings" icon="📅" name="Bookings" active={pathname === "/admin/bookings"} />
+            <SidebarLink href="/admin/services" icon="❄️" label="Services" active={pathname === "/admin/services"} />
+            <SidebarLink href="/admin/gallery" icon="🖼️" label="Gallery" active={pathname === "/admin/gallery"} />
+            <SidebarLink href="/admin/testimonials" icon="💬" label="Testimonials" active={pathname === "/admin/testimonials"} />
+          </nav>
+          <button 
+            onClick={() => {
+              document.cookie = "isAdmin=false; path=/; max-age=0";
+              window.location.href = "/admin"; 
+            }}
+            className="mt-auto block px-4 py-3 text-sm font-medium text-red-400 hover:bg-red-500 hover:text-white transition-all text-left rounded-lg"
+          >
+            Logout System
+          </button>
+        </aside>
+      )}
+
+      <main className={`flex-1 ${showSidebar ? "ml-64 p-8" : "flex items-center justify-center w-full"}`}>
+        <div className={showSidebar ? "bg-white rounded-3xl shadow-sm border p-8 min-h-[85vh]" : "w-full flex justify-center"}>
+          {children}
+        </div>
+      </main>
+    </div>
   );
 }
 
-// Contact Page
-export function ContactPage() {
-  const [sent, setSent] = useState(false);
-
+function SidebarLink({ href, icon, label, active }: { href: string; icon: string; label: string, active: boolean }) {
   return (
-    <main className="relative min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50 px-6 py-20">
+    <Link href={href} className={`flex items-center gap-4 p-4 rounded-2xl transition-all font-bold ${active ? "bg-blue-600 text-white shadow-lg" : "text-slate-400 hover:bg-slate-800 hover:text-white"}`}>
+      <span className="text-xl">{icon}</span> {label}
+    </Link>
+  );
+}
 
-      {/* Floating Buttons */}
-      <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
-        <a
-          href="https://wa.me/919227025160"
-          target="_blank"
-          className="rounded-full bg-green-500 px-5 py-3 text-white shadow-lg hover:bg-green-600 transition"
-        >
-          WhatsApp
-        </a>
-        <a
-          href="#contact-form"
-          className="rounded-full bg-blue-500 px-5 py-3 text-white shadow-lg hover:bg-blue-600 transition"
-        >
-          Contact Us
-        </a>
-      </div>
-
-      {/* Header */}
-      <motion.section
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        className="max-w-5xl mx-auto text-center mb-20"
-      >
-        <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-slate-800">
-          Contact Us
-        </h1>
-        <p className="mt-4 text-slate-600 max-w-2xl mx-auto">
-          We’d love to hear from you — reach out anytime.
-        </p>
-      </motion.section>
-
-      <section className="max-w-6xl mx-auto grid md:grid-cols-2 gap-14">
-
-        {/* Contact Details */}
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.7 }}
-          className="bg-white/80 backdrop-blur rounded-3xl shadow-xl p-10 space-y-8"
-        >
-          <h2 className="text-2xl font-medium text-slate-800">Contact Details</h2>
-
-          <div>
-            <p className="text-sm text-slate-500">Phone</p>
-            <p className="text-lg text-slate-700">+91 92270 25160</p>
-          </div>
-
-          <div>
-            <p className="text-sm text-slate-500">Email</p>
-            <p className="text-lg text-slate-700">chill.thrive.bookingss.99@gmail.com</p>
-          </div>
-
-          <div className="w-full h-64 rounded-2xl overflow-hidden border border-blue-100">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3720.9654778586173!2d72.7719262!3d21.153772099999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be04d71f6a8ac3b%3A0xb610c6ffed190bbe!2sChill%20thrive%20Ice%20bath!5e0!3m2!1sen!2sin!4v1768294754846!5m2!1sen!2sin"
-              className="w-full h-full border-0"
-              loading="lazy"
-            ></iframe>
-          </div>
-        </motion.div>
-
-        {/* Contact Form */}
-        <motion.div
-          id="contact-form"
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.7 }}
-          className="bg-white/80 backdrop-blur rounded-3xl shadow-xl p-10"
-        >
-          <h2 className="text-2xl font-medium text-slate-800 mb-8">
-            Send Us a Message
-          </h2>
-
-          {sent ? (
-            <div className="text-center text-green-600 font-medium text-lg">
-              Thank you ✨ We’ll get back to you shortly.
-            </div>
-          ) : (
-            <form
-              className="space-y-6"
-              onSubmit={(e) => {
-                e.preventDefault();
-                setSent(true);
-              }}
-            >
-              <div>
-                <label className="block text-sm text-slate-600 mb-2">Name</label>
-                <input
-                  type="text"
-                  required
-                  className="w-full rounded-2xl border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-300"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm text-slate-600 mb-2">Phone</label>
-                <input
-                  type="tel"
-                  required
-                  className="w-full rounded-2xl border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-300"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm text-slate-600 mb-2">Message</label>
-                <textarea
-                  rows={4}
-                  required
-                  className="w-full rounded-2xl border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-300"
-                ></textarea>
-              </div>
-
-              <button
-                type="submit"
-                className="w-full bg-gradient-to-r from-blue-400 to-green-400 text-white py-3 rounded-2xl font-medium hover:opacity-90 transition"
-              >
-                Send Message
-              </button>
-            </form>
-          )}
-        </motion.div>
-      </section>
-    </main>
+function NavLink({ href, icon, name, active }: { href: string; icon: string; name: string; active: boolean }) {
+  return (
+    <Link href={href} className={`flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors ${active ? "bg-blue-600 text-white" : "text-gray-400 hover:bg-gray-800"}`}>
+      <span>{icon}</span> {name}
+    </Link>
   );
 }

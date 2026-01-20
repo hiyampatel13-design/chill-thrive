@@ -50,8 +50,6 @@ export default function BookingsAdmin() {
 
   const fetchData = async () => {
     setLoading(true);
-    
-    // Sorted by upcoming dates first
     const { data: bookingData } = await supabase
       .from("bookings")
       .select("*")
@@ -62,6 +60,23 @@ export default function BookingsAdmin() {
     const { data: serviceData } = await supabase.from("services").select("*");
     setServices(serviceData || []);
     setLoading(false);
+  };
+
+  // --- NEW: DELETE BOOKING FUNCTION ---
+  const handleDeleteBooking = async (id: number) => {
+    if (!confirm("Are you sure you want to PERMANENTLY delete this booking?")) return;
+
+    const { error } = await supabase
+      .from("bookings")
+      .delete()
+      .eq("id", id);
+
+    if (error) {
+      alert("Delete failed: " + error.message);
+    } else {
+      alert("Booking deleted successfully!");
+      fetchData(); // Refresh the list
+    }
   };
 
   const handleInputChange = (e: any) => {
@@ -85,7 +100,6 @@ export default function BookingsAdmin() {
     if (error) {
       alert("Error adding booking: " + error.message);
     } else {
-      // Trigger Email
       if (formData.email) {
         try {
           fetch("/api/send-email", {
@@ -160,16 +174,16 @@ export default function BookingsAdmin() {
       <div className="bg-white rounded-xl shadow-sm border overflow-hidden">
         {bookings.length === 0 ? <div className="p-10 text-center text-gray-500">No bookings found.</div> : (
           <table className="w-full text-left">
-            <thead className="bg-gray-50 border-b">
+            <thead className="bg-gray-50 border-b text-black">
               <tr>
                 <th className="p-4">Customer</th>
                 <th className="p-4">Service</th>
                 <th className="p-4">Date/Time</th>
                 <th className="p-4">Status</th>
-                <th className="p-4">Payment</th>
+                <th className="p-4 text-center">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y">
+            <tbody className="divide-y text-black">
               {bookings.map((b) => (
                 <tr key={b.id} className="hover:bg-gray-50">
                   <td className="p-4">
@@ -181,35 +195,42 @@ export default function BookingsAdmin() {
                     {b.booking_date} <br/> <span className="text-gray-400 font-bold">{b.time_slot}</span>
                   </td>
                   <td className="p-4">
-                    <select 
-                      value={b.status ? b.status.toLowerCase() : 'pending'} 
-                      onChange={(e) => updateStatus(b.id, 'status', e.target.value)}
-                      className={`p-2 rounded text-xs font-bold border outline-none ${
-                        (b.status || '').toLowerCase() === 'confirmed' ? 'bg-green-100 text-green-700' : 
-                        (b.status || '').toLowerCase() === 'done' ? 'bg-gray-100 text-gray-700' :
-                        'bg-yellow-50 text-yellow-700'
-                      }`}
-                    >
-                      <option value="pending">Pending</option>
-                      <option value="confirmed">Confirmed</option>
-                      <option value="done">Done</option>
-                      <option value="cancel">Cancelled</option>
-                    </select>
-                  </td>
-                  <td className="p-4">
                     <div className="flex flex-col gap-1">
+                      <select 
+                        value={b.status ? b.status.toLowerCase() : 'pending'} 
+                        onChange={(e) => updateStatus(b.id, 'status', e.target.value)}
+                        className={`p-2 rounded text-xs font-bold border outline-none ${
+                          (b.status || '').toLowerCase() === 'confirmed' ? 'bg-green-100 text-green-700' : 
+                          (b.status || '').toLowerCase() === 'done' ? 'bg-gray-100 text-gray-700' :
+                          'bg-yellow-50 text-yellow-700'
+                        }`}
+                      >
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="done">Done</option>
+                        <option value="cancel">Cancelled</option>
+                      </select>
+                      
                       <select 
                         value={b.payment_status || 'unpaid'} 
                         onChange={(e) => updateStatus(b.id, 'payment_status', e.target.value)}
-                        className={`p-2 rounded text-xs font-bold border outline-none ${
+                        className={`p-2 rounded text-[10px] font-bold border outline-none ${
                           b.payment_status === 'paid' ? 'bg-blue-100 text-blue-700' : 'bg-gray-50 text-gray-600'
                         }`}
                       >
                         <option value="unpaid">Unpaid</option>
                         <option value="paid">Paid</option>
                       </select>
-                      <span className="text-[10px] text-gray-400 px-1">{b.payment_method}</span>
                     </div>
+                  </td>
+                  {/* --- NEW: DELETE ACTION BUTTON --- */}
+                  <td className="p-4 text-center">
+                    <button 
+                      onClick={() => handleDeleteBooking(b.id)}
+                      className="text-red-500 hover:bg-red-50 p-2 rounded-lg font-bold text-xs transition-colors border border-red-100"
+                    >
+                      Delete
+                    </button>
                   </td>
                 </tr>
               ))}
@@ -218,9 +239,10 @@ export default function BookingsAdmin() {
         )}
       </div>
 
+      {/* MODAL SECTION (Stayed the same as your code) */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50 p-4">
-          <div className="bg-white p-6 rounded-xl shadow-2xl w-full max-w-md animate-fade-in relative h-[90vh] overflow-y-auto">
+          <div className="bg-white p-6 rounded-xl shadow-2xl w-full max-w-md animate-fade-in relative h-[90vh] overflow-y-auto text-black">
             <button onClick={() => setIsModalOpen(false)} className="absolute top-4 right-4 text-gray-400 hover:text-red-500 font-bold text-xl">✕</button>
             <h2 className="text-2xl font-bold text-blue-900 mb-6">Add Admin Booking</h2>
             

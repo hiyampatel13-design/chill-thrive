@@ -31,28 +31,48 @@ export default function AdminTestimonials() {
   };
 
   return (
-    <div className="p-8">
-      <h1 className="text-3xl font-bold text-blue-900 mb-8">Manage Testimonials</h1>
+    <div>
+      <h1 className="text-2xl font-bold text-blue-900 mb-6">Testimonial Management</h1>
       
-      {/* Input Form */}
-      <div className="bg-white p-6 rounded-lg shadow mb-8 border">
-        <h2 className="font-bold mb-4">Add New Review</h2>
-        <div className="flex gap-4 mb-2">
-          <input className="border p-2 rounded w-1/3" placeholder="Client Name" value={newName} onChange={e => setNewName(e.target.value)} />
-          <input className="border p-2 rounded w-2/3" placeholder="Feedback" value={newFeedback} onChange={e => setNewFeedback(e.target.value)} />
+      {/* Input Form Refined */}
+      <div className="bg-slate-50 p-6 rounded-xl border border-slate-200 mb-8 shadow-inner">
+        <h2 className="text-sm font-bold mb-4 text-slate-700 uppercase">Add New Entry</h2>
+        <div className="flex flex-col md:flex-row gap-4 mb-4">
+          <input 
+            className="border p-3 rounded-lg w-full md:w-1/3 outline-none focus:ring-2 focus:ring-blue-200" 
+            placeholder="Client Name" 
+            value={newName} 
+            onChange={e => setNewName(e.target.value)} 
+          />
+          <input 
+            className="border p-3 rounded-lg w-full md:w-2/3 outline-none focus:ring-2 focus:ring-blue-200" 
+            placeholder="Feedback content..." 
+            value={newFeedback} 
+            onChange={e => setNewFeedback(e.target.value)} 
+          />
         </div>
-        <button onClick={addTestimonial} className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Add Review</button>
+        <button 
+          onClick={addTestimonial} 
+          className="bg-blue-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-blue-700 transition shadow-lg shadow-blue-100"
+        >
+          Post Review
+        </button>
       </div>
 
-      {/* List of Reviews */}
+      {/* List Display */}
       <div className="space-y-3">
         {testimonials.map((t) => (
-          <div key={t.id} className="bg-white p-4 rounded shadow flex justify-between items-center">
+          <div key={t.id} className="bg-white p-5 rounded-xl border border-slate-100 shadow-sm flex justify-between items-center hover:shadow-md transition">
             <div>
               <p className="font-bold text-blue-900">{t.name}</p>
-              <p className="text-gray-600 text-sm">{t.feedback}</p>
+              <p className="text-slate-500 text-sm italic mt-1">"{t.feedback}"</p>
             </div>
-            <button onClick={() => deleteTestimonial(t.id)} className="text-red-500 font-bold border px-3 py-1 rounded hover:bg-red-50">Delete</button>
+            <button 
+              onClick={() => deleteTestimonial(t.id)} 
+              className="text-red-500 font-bold px-4 py-2 rounded-lg hover:bg-red-50 transition"
+            >
+              Delete
+            </button>
           </div>
         ))}
       </div>

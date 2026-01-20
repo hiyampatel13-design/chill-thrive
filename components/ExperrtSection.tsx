@@ -30,7 +30,8 @@ export default function ExpertSection() {
   ];
 
   return (
-    <section className="py-24 bg-[#EAF2FA]">
+    /* Changed py-24 to py-10 to remove excessive white space */
+    <section className="py-10 bg-[#EAF2FA]">
       <div className="max-w-7xl mx-auto px-6">
 
         {/* Heading */}
