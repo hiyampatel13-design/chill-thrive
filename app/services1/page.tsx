@@ -137,8 +137,12 @@ export default function ServicesPage() {
                     </div>
                   </div>
                   
+<<<<<<< HEAD
                   {/* 👇 FIXED LINK: Sends Title instead of ID */}
                   <Link href={`/bookings?service=${encodeURIComponent(service.title)}`}>
+=======
+                  <Link href={`/bookings?id=${service.id}`}>
+>>>>>>> richa-changes
                     <button className="bg-blue-600 text-white px-8 py-3 rounded-xl font-bold text-sm hover:bg-blue-700 transition-colors shadow-lg shadow-blue-200">
                       Book Now
                     </button>
@@ -153,4 +157,8 @@ export default function ServicesPage() {
       </div>
     </main>
   );
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> richa-changes

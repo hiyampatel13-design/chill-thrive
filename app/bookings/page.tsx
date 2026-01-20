@@ -1,5 +1,9 @@
+<<<<<<< HEAD
 import { Suspense } from "react"; // 1. Import Suspense
 import BookingForm from "@/components/Reservationform";
+=======
+import BookingForm from "@/components/Bookingform";
+>>>>>>> richa-changes
 
 export default function BookingPage() {
   return (
@@ -9,12 +13,17 @@ export default function BookingPage() {
           Booking
         </h1>
 
+<<<<<<< HEAD
         {/* 2. Wrap your Form component in Suspense */}
         <Suspense fallback={<div className="text-center p-4">Loading Form...</div>}>
           <BookingForm />
         </Suspense>
         
+=======
+        <BookingForm />
+>>>>>>> richa-changes
       </div>
     </div>
   );
 }
+

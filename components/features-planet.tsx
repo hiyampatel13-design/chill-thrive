@@ -1,10 +1,14 @@
 import Image from "next/image";
 import PlanetImg from "@/public/images/planet.png";
 <<<<<<< HEAD
+<<<<<<< HEAD
 import PlanetOverlayImg from "@/public/images/planet-overlay.svg";
 =======
 //import PlanetOverlayImg from "@/public/images/planet-overlay.svg";
 >>>>>>> 5ca6efa4605bd02a7505e9add57bb02070d0a597
+=======
+//import PlanetOverlayImg from "@/public/images/planet-overlay.svg";
+>>>>>>> richa-changes
 import PlanetTagImg01 from "@/public/images/planet-tag-01.png";
 import PlanetTagImg02 from "@/public/images/planet-tag-02.png";
 import PlanetTagImg03 from "@/public/images/planet-tag-03.png";
@@ -34,20 +38,28 @@ export default function FeaturesPlanet() {
                 />
                 <div className="pointer-events-none" aria-hidden="true">
 <<<<<<< HEAD
+<<<<<<< HEAD
                   <Image
 =======
                   {/*<Image
 >>>>>>> 5ca6efa4605bd02a7505e9add57bb02070d0a597
+=======
+                  {/*<Image
+>>>>>>> richa-changes
                     className="absolute -right-64 -top-20 z-10 max-w-none"
                     src={PlanetOverlayImg}
                     width={789}
                     height={755}
                     alt="Planet decoration"
 <<<<<<< HEAD
+<<<<<<< HEAD
                   />
 =======
                   />*/}
 >>>>>>> 5ca6efa4605bd02a7505e9add57bb02070d0a597
+=======
+                  />*/}
+>>>>>>> richa-changes
                   <div>
                     <Image
                       className="absolute -left-28 top-16 z-10 animate-[float_4s_ease-in-out_infinite_both] opacity-80 transition-opacity duration-500"
