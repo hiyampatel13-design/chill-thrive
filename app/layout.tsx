@@ -16,7 +16,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.variable} bg-gray-50 text-gray-900`}>
+<<<<<<< HEAD
         <Header /> {/* Only here */}
+=======
+        <Header />
+>>>>>>> richa-changes
         <main>{children}</main>
         <Footer />
       </body>
