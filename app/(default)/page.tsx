@@ -2,6 +2,7 @@ import Link from "next/link";
 
 export default function Home() {
   return (
+    // "pt-32" creates space at the top so the Navbar doesn't cover the text
     <main className="min-h-screen bg-white pt-32">
       
       {/* --- HERO SECTION --- */}
@@ -28,7 +29,7 @@ export default function Home() {
             
             {/* Button to go to Services */}
             <Link 
-              href="/services1" 
+              href="/services" 
               className="btn text-white bg-slate-900 hover:bg-slate-800 w-full sm:w-auto px-8 py-3 rounded-lg font-bold shadow-lg transition"
             >
               View Services
@@ -70,6 +71,7 @@ export default function Home() {
 
         </div>
       </section>
+
     </main>
   );
 }

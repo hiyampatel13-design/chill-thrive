@@ -4,11 +4,6 @@ import { useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
 
-<<<<<<< HEAD
-=======
-import Header from "@/components/ui/header";
-import "./css/hero.css";
->>>>>>> richa-changes
 export default function DefaultLayout({
   children,
 }: {
@@ -23,16 +18,5 @@ export default function DefaultLayout({
     });
   }, []);
 
-<<<<<<< HEAD
   return <>{children}</>; // Only render children, no Header here
 }
-=======
-  return (
-    <>
-      <Header />
-      <main className="grow">{children}</main>
-      
-    </>
-  );
-}
->>>>>>> richa-changes

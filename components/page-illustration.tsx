@@ -1,5 +1,4 @@
 <<<<<<< HEAD
-<<<<<<< HEAD
 import Image from "next/image";
 
 import Stripes from "@/public/images/stripes.svg";
@@ -45,8 +44,4 @@ export default function PageIllustration() {
 export default function PageIllustration() {
   return null;
 >>>>>>> 5ca6efa4605bd02a7505e9add57bb02070d0a597
-=======
-export default function PageIllustration() {
-  return null;
->>>>>>> richa-changes
 }
