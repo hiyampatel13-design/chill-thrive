@@ -7,7 +7,6 @@ import { useEffect, useState, useRef } from "react";
 function VideoCircle({ src }: { src: string }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
-<<<<<<< HEAD
   // Safety Check: Prevents "Empty String" errors from crashing the browser
   if (!src) {
     return (
@@ -16,33 +15,23 @@ function VideoCircle({ src }: { src: string }) {
     );
   }
 
-=======
->>>>>>> richa-changes
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!videoRef.current) return;
-<<<<<<< HEAD
         // Optimization: Only play if the video is at least 50% visible
         if (entry.isIntersecting) {
           videoRef.current.play().catch(() => {}); // Catch browser autoplay blocks
         } else {
           videoRef.current.pause();
         }
-=======
-        entry.isIntersecting ? videoRef.current.play() : videoRef.current.pause();
->>>>>>> richa-changes
       },
       { threshold: 0.5 }
     );
 
     if (videoRef.current) observer.observe(videoRef.current);
     return () => observer.disconnect();
-<<<<<<< HEAD
   }, [src]);
-=======
-  }, []);
->>>>>>> richa-changes
 
   return (
     <motion.div
@@ -78,21 +67,13 @@ export default function AwarenessPage() {
     }) 
       .then((res) => res.json())
       .then((data) => setContent(data))
-<<<<<<< HEAD
       .catch((err) => console.error("Awareness Fetch Error:", err));
-=======
-      .catch((err) => console.error(err));
->>>>>>> richa-changes
   }, []);
 
   if (!content) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-blue-50 text-blue-900 font-serif text-xl">
-<<<<<<< HEAD
         Loading Awareness Content...
-=======
-        Loading...
->>>>>>> richa-changes
       </div>
     );
   }
@@ -116,11 +97,7 @@ export default function AwarenessPage() {
           transition={{ duration: 0.6 }}
           className="text-5xl md:text-6xl font-serif text-blue-950 mb-6 leading-tight"
         >
-<<<<<<< HEAD
           {content.hero?.title || "Chill Thrive Awareness"}
-=======
-          {content.hero.title}
->>>>>>> richa-changes
         </motion.h1>
 
         <motion.p
@@ -129,11 +106,7 @@ export default function AwarenessPage() {
           transition={{ delay: 0.2 }}
           className="text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto"
         >
-<<<<<<< HEAD
           {content.hero?.intro || "Explore the journey of recovery."}
-=======
-          {content.hero.intro}
->>>>>>> richa-changes
         </motion.p>
       </section>
 
@@ -145,11 +118,7 @@ export default function AwarenessPage() {
 
         <div className="space-y-24">
           
-<<<<<<< HEAD
           {content.sections?.map((section: any, index: number) => {
-=======
-          {content.sections.map((section: any, index: number) => {
->>>>>>> richa-changes
              const isEven = index % 2 === 0;
 
              return (
@@ -190,24 +159,14 @@ export default function AwarenessPage() {
   );
 }
 
-<<<<<<< HEAD
 /* --- Helper Component for Text --- */
 function TextBlock({ title, desc }: { title: string, desc: string }) {
-=======
-/* --- UPDATED Helper Component for Text --- */
-function TextBlock({ title, desc }: { title: string, desc: string }) {
-  // 👇 Logic: Removed "align" prop. Now everything is ALWAYS Center Aligned.
->>>>>>> richa-changes
   return (
     <motion.div 
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
-<<<<<<< HEAD
       className="max-w-md w-full text-center" 
-=======
-      className="max-w-md w-full text-center" // Force Center Alignment
->>>>>>> richa-changes
     >
       <h2 className="text-4xl font-serif text-blue-950 mb-4 relative inline-block">
         {title}
@@ -215,10 +174,6 @@ function TextBlock({ title, desc }: { title: string, desc: string }) {
         <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-12 h-1 bg-blue-300 rounded-full" />
       </h2>
       
-<<<<<<< HEAD
-=======
-      {/* Centered Description Text */}
->>>>>>> richa-changes
       <p className="text-gray-600 text-lg leading-relaxed text-center">
         {desc}
       </p>
