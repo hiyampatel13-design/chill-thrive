@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/utils/supabaseClient";
 import { useRouter } from "next/navigation";
-
 export default function AdminDashboard() {
   const [stats, setStats] = useState({
     totalBookings: 0,
