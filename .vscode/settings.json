@@ -1,9 +1,5 @@
 {
-<<<<<<< HEAD
   "typescript.tsdk": "node_modules/typescript/lib",
-  "typescript.enablePromptUseWorkspaceTsdk": true
+  "typescript.enablePromptUseWorkspaceTsdk": true,
+  "liveServer.settings.multiRootWorkspaceName": "chill-thrive-final"
 }
-=======
-    "liveServer.settings.multiRootWorkspaceName": "chill-thrive-final"
-}
->>>>>>> 5ca6efa4605bd02a7505e9add57bb02070d0a597
