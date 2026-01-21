@@ -1,74 +1,160 @@
+"use client";
+
+import Image from "next/image";
+import { motion } from "framer-motion";
+import ExpertSection from "@/components/ExperrtSection";
 import Link from "next/link";
 
-// Ensures the home page always reflects the latest booking data and status
-export const dynamic = "force-dynamic";
-
-export default function Home() {
+/* ================= HOME PAGE ================= */
+export default function HomePage() {
   return (
-    <main className="min-h-screen bg-white pt-32">
-      
-      {/* --- HERO SECTION --- */}
-      <section className="pb-20 lg:pb-28 overflow-hidden">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 relative text-center">
-          
-          <h1 className="text-5xl md:text-6xl font-extrabold text-slate-900 tracking-tight mb-4">
-            Recover. Reset. <span className="text-blue-600">Rejuvenate.</span>
+    <main className="min-h-screen bg-[#E6F0FA] text-[#1E3A5F] font-serif">
+
+      {/* ================= HERO ================= */}
+      <section className="relative h-screen flex items-center justify-center overflow-hidden">
+        <video
+          className="absolute inset-0 w-full h-full object-cover"
+          autoPlay
+          muted
+          loop
+          playsInline
+        >
+          <source src="/videos/hero.mp4" type="video/mp4" />
+        </video>
+
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0B2545]/80 via-[#133B5C]/60 to-[#0B2545]/90" />
+
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+          className="relative z-10 text-center px-6 max-w-4xl text-white"
+        >
+          <div className="flex justify-center mb-6">
+            <div className="bg-white/10 backdrop-blur-md p-4 rounded-full shadow-2xl">
+              <Image
+                src="/images/logo.jpeg"
+                alt="Chill Thrive Logo"
+                width={90}
+                height={90}
+                className="rounded-full"
+              />
+            </div>
+          </div>
+
+          <h1 className="text-5xl md:text-6xl font-semibold mb-4 bg-gradient-to-r from-[#1565C0] to-[#7FB3D5] bg-clip-text text-transparent uppercase tracking-wide">
+            Chill Thrive
           </h1>
-          
-          <p className="text-xl text-slate-500 mb-8 max-w-2xl mx-auto">
-            Experience the ultimate cryotherapy and wellness sessions designed to help you thrive. 
-            Join hundreds of happy clients in Gujarat.
+
+          <p className="text-xl italic text-[#D6EAF8] mb-3">
+            Where Recovery Meets Resilience
           </p>
 
-          <div className="max-w-xs mx-auto sm:max-w-none sm:flex sm:justify-center gap-4">
-            {/* Directs users to the newly renamed bookings folder */}
-            <Link 
-              href="/bookings" 
-              className="btn text-white bg-blue-600 hover:bg-blue-700 w-full sm:w-auto mb-4 sm:mb-0 px-8 py-3 rounded-lg font-bold shadow-lg transition"
-            >
-              Book a Session
-            </Link>
-            
-            {/* Directs users to your main services page */}
-            <Link 
-              href="/services1" 
-              className="btn text-white bg-slate-900 hover:bg-slate-800 w-full sm:w-auto px-8 py-3 rounded-lg font-bold shadow-lg transition"
-            >
-              View Services
-            </Link>
-          </div>
+          <p className="text-lg mb-8 text-[#EAF2FA]">
+            Premium cold therapy & recovery experiences designed to restore balance and strength.
+          </p>
 
-        </div>
+          <Link
+            href="/services1"
+            className="inline-flex items-center gap-3 bg-[#7FB3D5] text-[#0B2545] px-10 py-4 rounded-full font-medium shadow-xl hover:scale-105 hover:bg-[#A9CCE3] transition-all duration-300"
+          >
+            Explore Our Services →
+          </Link>
+        </motion.div>
       </section>
 
-      {/* --- FEATURES SECTION --- */}
-      <section className="py-12 md:py-20 border-t border-slate-200 bg-slate-50">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-slate-900">Why Choose Chill Thrive?</h2>
-          </div>
+      {/* ================= STATS ================= */}
+      <section className="py-20 bg-white">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          transition={{ staggerChildren: 0.2 }}
+          className="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-10 text-center"
+        >
+          <Stat number="10,000+" label="Recovery Sessions Completed" />
+          <Stat number="50+" label="Certified Wellness Experts" />
+          <Stat number="98%" label="Client Satisfaction Rate" />
+        </motion.div>
+      </section>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-100 text-center">
-              <div className="text-4xl mb-4">❄️</div>
-              <h3 className="text-xl font-bold text-slate-900 mb-2">Cryotherapy</h3>
-              <p className="text-slate-500">Advanced cold therapy to reduce inflammation and boost energy.</p>
-            </div>
+      {/* ================= SERVICES ================= */}
+      <section className="py-24 bg-gradient-to-b from-white to-[#E6F0FA]">
+        <ServicesSection />
+      </section>
 
-            <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-100 text-center">
-              <div className="text-4xl mb-4">⚡</div>
-              <h3 className="text-xl font-bold text-slate-900 mb-2">Fast Recovery</h3>
-              <p className="text-slate-500">Get back to your peak performance faster than ever before.</p>
-            </div>
-
-            <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-100 text-center">
-              <div className="text-4xl mb-4">🧘</div>
-              <h3 className="text-xl font-bold text-slate-900 mb-2">Holistic Wellness</h3>
-              <p className="text-slate-500">A complete approach to your physical and mental well-being.</p>
-            </div>
-          </div>
-        </div>
+      {/* ================= EXPERTS ================= */}
+      <section className="bg-white">
+        <ExpertSection />
       </section>
     </main>
+  );
+}
+
+/* ================= STATS COMPONENT ================= */
+function Stat({ number, label }: { number: string; label: string }) {
+  return (
+    <motion.div
+      variants={{
+        hidden: { opacity: 0, y: 30 },
+        visible: { opacity: 1, y: 0 },
+      }}
+      transition={{ duration: 0.6 }}
+      className="space-y-3"
+    >
+      <h3 className="text-5xl font-semibold text-[#1565C0]">{number}</h3>
+      <p className="text-[#2F4F6F] text-lg">{label}</p>
+    </motion.div>
+  );
+}
+
+/* ================= SERVICES SECTION ================= */
+function ServicesSection() {
+  const services = [
+    { title: "Ice Bath Therapy", image: "/images/services/icebath.jpg" },
+    { title: "Jacuzzi Therapy", image: "/images/services/jacuzzi.jpg" },
+    { title: "Steam Bath", image: "/images/services/steam.jpg" },
+    { title: "Combo Therapy", image: "/images/services/combo.png" },
+  ];
+
+  return (
+    <div className="max-w-7xl mx-auto px-6">
+      <motion.h2
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        className="text-4xl md:text-5xl text-center mb-16 text-[#1E3A5F] uppercase tracking-wide font-semibold"
+      >
+        Our Signature Services
+      </motion.h2>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+        {services.map((service, index) => (
+          <motion.a
+            key={index}
+            href="/services1"
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: index * 0.1 }}
+            className="relative group rounded-3xl overflow-hidden shadow-2xl h-[420px] bg-[#133B5C]"
+          >
+            <Image
+              src={service.image}
+              alt={service.title}
+              fill
+              className="object-cover group-hover:scale-110 transition-transform duration-700"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0B2545]/90 via-[#133B5C]/50 to-transparent" />
+            <div className="absolute bottom-6 left-6 right-6">
+              <h3 className="text-2xl text-white font-semibold">
+                {service.title}
+              </h3>
+              <p className="text-sm text-[#D6EAF8] mt-1">Explore →</p>
+            </div>
+          </motion.a>
+        ))}
+      </div>
+    </div>
   );
 }
