@@ -7,7 +7,6 @@ import Link from "next/link";
 
 export default function SignIn() {
   return (
-    <>
       <>
         <div className="mb-10">
           <h1 className="text-4xl font-bold">Sign in to your account</h1>
@@ -63,6 +62,5 @@ export default function SignIn() {
           </Link>
         </div>
       </>
-    </>
   );
 }

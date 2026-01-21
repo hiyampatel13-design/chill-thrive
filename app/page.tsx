@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import ExpertSection from "@/components/ExperrtSection";
+import Link from "next/link";
 
 /* ================= HOME PAGE ================= */
 export default function HomePage() {
@@ -53,13 +54,10 @@ export default function HomePage() {
           <p className="text-lg mb-8 text-[#EAF2FA]">
             Premium cold therapy & recovery experiences designed to restore balance and strength.
           </p>
-
-          <a
-            href="/services1"
-            className="inline-flex items-center gap-3 bg-[#7FB3D5] text-[#0B2545] px-10 py-4 rounded-full font-medium shadow-xl hover:scale-105 hover:bg-[#A9CCE3] transition-all duration-300"
-          >
+          <Link href="/services1" className="inline-flex items-center gap-3 bg-[#7FB3D5] text-[#0B2545] px-10 py-4 rounded-full font-medium shadow-xl hover:scale-105 hover:bg-[#A9CCE3] transition-all duration-300">
             Explore Our Services →
-          </a>
+          </Link>
+
         </motion.div>
       </section>
 
