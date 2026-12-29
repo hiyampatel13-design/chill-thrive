@@ -12,6 +12,40 @@
     @apply px-3 py-[5px] shadow-sm;
 }
 
+/* Chill Thrive standardised buttons */
+.btn-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-[#1565C0] px-7 py-3 text-sm font-semibold text-white shadow-md transition-colors hover:bg-[#0B2545] disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.btn-secondary {
+    @apply inline-flex items-center justify-center rounded-full border border-[#1565C0]/25 bg-[#E6F0FA] px-7 py-3 text-sm font-semibold text-[#1565C0] shadow-sm transition-colors hover:bg-[#D6EAF8];
+}
+
+/* Chill Thrive shared typography & surface tokens */
+.ct-eyebrow {
+    @apply text-[11px] sm:text-xs font-medium uppercase tracking-[0.28em] text-[#1565C0];
+}
+
+.ct-h1 {
+    @apply text-4xl sm:text-5xl lg:text-6xl font-light tracking-[0.06em] uppercase text-[#0B2545] leading-[1.15];
+}
+
+.ct-h2 {
+    @apply text-3xl sm:text-4xl font-light tracking-[0.04em] text-[#0B2545] leading-[1.2];
+}
+
+.ct-divider {
+    @apply mx-auto h-px w-16 bg-gradient-to-r from-transparent via-[#1565C0] to-transparent;
+}
+
+.ct-card {
+    @apply bg-white/85 backdrop-blur-sm rounded-3xl border border-[#D6EAF8] shadow-[0_20px_50px_-28px_rgba(11,37,69,0.18)];
+}
+
+.ct-input {
+    @apply w-full rounded-2xl border border-[#D6EAF8] bg-[#F8FBFE] px-4 py-3 text-[#0B2545] placeholder:text-[#2F4F6F]/60 transition focus:border-[#1565C0] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1565C0]/25;
+}
+
 /* Forms */
 input[type="search"]::-webkit-search-decoration,
 input[type="search"]::-webkit-search-cancel-button,

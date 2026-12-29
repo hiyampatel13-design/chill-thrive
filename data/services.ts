@@ -17,7 +17,7 @@ export const services = [
   {
     id: "jacuzzi",
     name: "Jacuzzi Therapy",
-    image: "/images/jacuzzi.jpg",
+    image: "/images/services/jacuzzi.jpg",
     description:
       "Warm hydrotherapy experience that relaxes muscles and calms the nervous system.",
     duration: "30 Minutes",
@@ -31,7 +31,7 @@ export const services = [
   {
     id: "steam",
     name: "Steam Bath",
-    image: "/images/steam.jpg",
+    image: "/images/services/steam.jpg",
     description:
       "Detoxifying heat therapy that improves skin health and respiratory function.",
     duration: "20 Minutes",

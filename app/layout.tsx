@@ -16,7 +16,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${poppins.variable} bg-gray-50 text-gray-900`}>
+      <body className={`${inter.variable} ${poppins.variable} font-sans antialiased bg-[#E6F0FA] text-[#1E3A5F]`}>
         <ClientLayout>{children}</ClientLayout>
       </body>
     </html>
